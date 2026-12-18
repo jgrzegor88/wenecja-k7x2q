@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wenecja – plan wyjazdu</title>
+<meta name="claude:search" content="Mobilny plan 4-dniowego studenckiego wyjazdu do Wenecji na Sylwestra, dzień po dniu. Karty z godzinami, kosztami, dojazdem komunikacją i przyciskiem nawigacji do Google Maps, odhaczanie punktów i podświetlenie tego, co jest teraz. Zakładka z praktycznymi tipami. Działa jak przewodnik lub itinerarium w telefonie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7f7,#0b1a1f);--card:light-dark(#ffffff,#132830);--ink:light-dark(#0f2228,#e8f1f2);--mute:light-dark(#5a6f75,#93aab0);
+--sea:#0e6b74;--sea2:light-dark(#dff0f0,#123a40);--red:#d7263d;--food:light-dark(#fff1e3,#3a2717);--foodb:#f08a24;
+--line:light-dark(#dbe5e6,#22404a);--ok:#12a150;--gold:#f5b400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0;line-height:1.08}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:linear-gradient(160deg,#0e6b74 0%,#0a4c56 60%,#08343c 100%);color:#fff;padding:22px 16px 18px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;inset:auto -10% -40px -10%;height:80px;background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.18),transparent 70%)}
+.top .in{max-width:720px;margin:0 auto;position:relative;z-index:1}
+.top h1{font-size:clamp(34px,9vw,48px);font-weight:800}
+.top p{margin:6px 0 14px;opacity:.9;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:rgba(255,255,255,.13);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font:800 22px/1.1 Outfit,sans-serif}
+.stat span{font-size:12.5px;opacity:.85}
+#count{margin-top:12px;font-weight:600;font-size:15px}
+</style>
+<header class="top"><div class="in">
+<h1>🇮🇹 Wenecja</h1>
+<p>28.12.2026 – 1.01.2027 • 4 osoby • nocleg w Mestre</p>
+<div class="stats">
+<div class="stat"><b id="sTot">–</b><span>na osobę 💶</span></div>
+<div class="stat"><b id="sGrp">–</b><span>cała grupa 👥</span></div>
+<div class="stat"><b id="sDone">0%</b><span>odhaczone ✅</span></div>
+</div>
+<div id="count"></div>
+</div></header>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{max-width:720px;margin:0 auto;display:flex;gap:5px;padding:8px 8px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:1 0 auto;border:0;background:var(--card);border-radius:999px;padding:10px 9px;white-space:nowrap;min-height:44px;font-weight:700;font-size:14px;box-shadow:0 1px 0 var(--line) inset,0 0 0 1px var(--line);cursor:pointer}
+nav button[aria-selected=true]{background:var(--sea);color:#fff;box-shadow:none}
+nav button:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+<nav><div class="in" id="tabs" role="tablist"></div></nav>
+
+<style>
+main{max-width:720px;margin:0 auto;padding:14px 12px 60px}
+.dayhead{margin:6px 4px 14px}
+.dayhead h2{font-size:clamp(28px,7.5vw,38px);font-weight:800}
+.dayhead p{margin:4px 0 0;color:var(--mute)}
+.card{background:var(--card);border-radius:18px;margin:0 0 12px;padding:14px 14px 10px;border:1px solid var(--line);border-left:6px solid var(--sea);position:relative;transition:opacity .2s}
+.card.food{background:var(--food);border-left-color:var(--foodb)}
+.card.opt{border-style:dashed;border-left-style:solid;border-left-color:var(--mute)}
+.card.alert{border:2px solid var(--red);border-left-width:6px}
+.card.now{box-shadow:0 0 0 3px var(--gold);border-left-color:var(--gold)}
+.card.done{opacity:.5}
+.card.done h3{text-decoration:line-through}
+.row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.time{font:800 20px/1 Outfit,sans-serif;color:var(--sea)}
+.food .time{color:#c96a10}
+.typ{font-size:13px;font-weight:600;background:var(--sea2);border-radius:999px;padding:3px 9px}
+.food .typ{background:rgba(240,138,36,.2)}
+.badge{font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;color:#fff;background:var(--red)}
+.badge.o{background:var(--mute)}
+.badge.n{background:var(--gold);color:#2a1d00}
+.card h3{font-size:20px;font-weight:700;margin:8px 0 4px}
+.addr{font:400 14px/1.35 Inter,sans-serif;color:var(--mute)}
+.card p.d{margin:0 0 10px;color:var(--mute);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{font-size:13.5px;font-weight:600;border-radius:10px;padding:5px 9px;background:var(--bg);border:1px solid var(--line)}
+.chip.cost{background:var(--red);color:#fff;border:0}
+.chip.free{background:var(--ok);color:#fff;border:0}
+.acts{display:flex;gap:8px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;border:0;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
+.go{background:var(--sea);color:#fff}
+.chk{background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.done .chk{background:var(--ok);color:#fff;border-color:var(--ok)}
+details{border-top:1px solid var(--line);margin-top:10px}
+details+details{margin-top:0}
+summary{cursor:pointer;list-style:none;padding:11px 2px;font-weight:700;font-size:15px;display:flex;justify-content:space-between;min-height:44px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"▾";transition:transform .2s;color:var(--mute)}
+details[open] summary::after{transform:rotate(180deg)}
+details div{padding:0 2px 12px;font-size:15px}
+.sum{background:var(--sea);color:#fff;border-radius:18px;padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:4px}
+.sum b{display:block;font:800 26px/1.1 Outfit,sans-serif}
+.sum span{font-size:13px;opacity:.9}
+.note{font-size:13px;color:var(--mute);margin:12px 4px}
+.tipsec{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:10px;padding:0 14px}
+.tipsec>details{border:0;margin:0}
+.tipsec>details>summary{font:700 18px/1.2 Outfit,sans-serif;padding:14px 0}
+.tip{border-top:1px solid var(--line);padding:10px 0}
+.tip b{display:block;margin-bottom:2px}
+</style>
+<main id="view"></main>
+
+<script id="data" type="application/json">{"days": [[{"t": "10:55", "typ": "✈️ Lot", "a": "Lądowanie na VCE", "d": "Godzina założona (8:50 + ok. 2 h lotu).", "m": "Aeroporto di Venezia Marco Polo", "tr": "—", "c": 0, "p": "—", "w": "Sprawdź godzinę na bilecie.", "z": "-", "b": "-"}, {"t": "11:15–12:00", "typ": "🚌 Transport", "a": "Bilety + autobus nr 15 do Mestre", "d": "W hali przylotów: bilet lotniskowy (10 €) + Rolling Venice 72h (33 €). Potem bus 15 do Corso del Popolo.", "m": "Corso del Popolo, Mestre", "tr": "Bus ACTV 15, ok. 25 min", "c": 43, "p": "Karta / Revolut", "w": "Pakietu 72h jeszcze NIE kasuj – dopiero o 14:00 w tramwaju.", "z": "-", "b": "ATVO Express do dworca Mestre."}, {"t": "12:00–12:45", "typ": "🏨 Hotel", "a": "Bagaże + zakupy na śniadania", "d": "Zostawiacie plecaki, w supermarkecie obok kupujecie śniadania na 3 dni.", "m": "Via Giovanni Querini 88, 30172 Venezia-Mestre", "tr": "Pieszo", "c": 6, "p": "Gotówka lub karta", "w": "Ustal z hotelem, jak oddać klucze w noc sylwestrową (wyjście ok. 3:30).", "z": "Jogurty, cornetti, owoce, woda", "b": "-"}, {"t": "12:45–13:45", "typ": "🍕 Jedzenie", "a": "Lunch: pizza al taglio", "d": "W Mestre jest wyraźnie taniej niż na wyspie.", "m": "Piazza Erminio Ferretto, Mestre", "tr": "Pieszo 10 min", "c": 6, "p": "Gotówka", "w": "-", "z": "2 kawałki: margherita + patate e rosmarino", "b": "Tramezzini w dowolnym barze."}, {"t": "14:00", "typ": "🚋 Transport", "a": "Tramwaj do Wenecji", "d": "Przez most Ponte della Libertà na Piazzale Roma.", "m": "Mestre Centro → Piazzale Roma", "tr": "Tramwaj T1, 20 min", "c": 0, "p": "—", "w": "🔔 TU pierwszy raz kasujesz pakiet 72h.", "z": "-", "b": "Autobus 2."}, {"t": "14:30–16:00", "typ": "⛪ Kościół", "a": "Spacer przez Santa Croce + Bazylika Frari", "d": "Most Calatravy, spokojne Campo San Giacomo dell'Orio i gotycka Frari z „Wniebowzięciem” Tycjana.", "m": "Basilica dei Frari, San Polo", "tr": "Pieszo ok. 25 min", "c": 5, "p": "Gotówka lub karta", "w": "Bilet ok. 5 € [do weryfikacji]. Zakryte ramiona.", "z": "-", "b": "Zamknięte: idźcie prosto do Rialto."}, {"t": "16:15–16:45", "typ": "🌅 Widok", "a": "Zachód słońca z mostu Rialto", "d": "Zachód ok. 16:35 nad Canal Grande.", "m": "Ponte di Rialto", "tr": "Pieszo 10 min", "c": 0, "p": "—", "w": "Pilnuj telefonu w tłumie.", "z": "-", "b": "Acqua alta: sprawdź hi!tide."}, {"t": "16:45–18:00", "typ": "🍝 Jedzenie", "a": "Kolacja: makaron na wynos w Dal Moro's", "d": "Świeży makaron w kubełku – tanio, szybko i pełny brzuch.", "m": "Dal Moro's Fresh Pasta To Go, Calle de la Casseleria 5324, Castello", "tr": "Pieszo ok. 10 min (po drodze na Plac św. Marka)", "c": 9, "p": "Gotówka", "w": "Cena orientacyjna, godziny w święta [do weryfikacji]. Jecie na stojąco albo na ławce.", "z": "Makaron z ragù albo carbonara + woda", "b": "Inspiracja: cicchetti w Cantina Do Mori (San Polo 429) przy Rialto."}, {"t": "18:15–19:45", "typ": "⛴️ Vaporetto", "a": "Plac św. Marka nocą + Canal Grande linią 1", "d": "Plac w świątecznych światłach, potem cały Canal Grande nocą aż na Piazzale Roma.", "m": "San Marco Vallaresso (przystanek)", "tr": "Pieszo 15 min + vaporetto 1, 45 min", "c": 0, "p": "—", "w": "Siadaj na zewnątrz z przodu łodzi.", "z": "-", "b": "Mgła: pieszo na Piazzale Roma, 45 min."}, {"t": "20:00", "typ": "🚋 Transport", "a": "Powrót do Mestre", "d": "-", "m": "Piazzale Roma → Mestre Centro", "tr": "Tramwaj T1, 20 min", "c": 0, "p": "—", "w": "-", "z": "-", "b": "-"}], [{"t": "8:15–9:30", "typ": "⛴️ Vaporetto", "a": "Dojazd na Fondamente Nove", "d": "Tramwajem na Piazzale Roma, dalej vaporetto na północne nabrzeże.", "m": "Fondamente Nove (przystanek)", "tr": "T1 + vaporetto 4.2 / 5.2, ok. 50 min [do weryfikacji]", "c": 0, "p": "—", "w": "Śniadanie wcześniej w pokoju.", "z": "-", "b": "Wiatr: pieszo przez Cannaregio."}, {"t": "9:30–10:15", "typ": "⛴️ Vaporetto", "a": "Statek na Burano", "d": "Rejs przez lagunę obok San Michele i Murano.", "m": "Burano (przystanek)", "tr": "Linia 12, ok. 45 min", "c": 0, "p": "—", "w": "Najpierw najdalsze Burano, w drodze powrotnej Murano.", "z": "-", "b": "Mgła = opóźnienia."}, {"t": "10:15–12:00", "typ": "🎨 Zwiedzanie", "a": "Burano: kolorowe domy + kościół San Martino", "d": "Najbardziej fotogeniczna wyspa laguny, kościół z krzywą dzwonnicą.", "m": "Via Baldassare Galuppi, Burano", "tr": "Pieszo", "c": 0, "p": "—", "w": "Rano najmniej ludzi. Chętni: 10 min mostkiem na Mazzorbo.", "z": "-", "b": "Deszcz: kościół San Martino."}, {"t": "12:00–13:00", "typ": "🍕 Jedzenie", "a": "Lunch: pizza al taglio albo tramezzini", "d": "Bar zamiast restauracji z naganiaczami – 3x taniej.", "m": "Via Baldassare Galuppi, Burano", "tr": "Pieszo", "c": 7, "p": "Gotówka", "w": "Jedz na ławce, nie na schodach (mandat).", "z": "2 kawałki pizzy albo 2 tramezzini + woda", "b": "Inspiracja: maślane ciasteczka bussolà z piekarni."}, {"t": "13:00–13:30", "typ": "⛴️ Vaporetto", "a": "Statek na Murano", "d": "-", "m": "Murano Faro (przystanek)", "tr": "Linia 12, ok. 30 min", "c": 0, "p": "—", "w": "-", "z": "-", "b": "-"}, {"t": "13:30–15:30", "typ": "🔥 Zwiedzanie", "a": "Murano: huty szkła + bazylika Santi Maria e Donato", "d": "Witryny i pokazy dmuchania szkła, bazylika z mozaikową posadzką z XII w.", "m": "Basilica dei Santi Maria e Donato, Murano", "tr": "Pieszo", "c": 0, "p": "—", "w": "Bazylika bezpłatna [do weryfikacji].", "z": "-", "b": "Deszcz: muzeum szkła (niżej)."}, {"t": "14:30–15:30", "typ": "🏛️ Muzeum", "a": "Museo del Vetro (opcjonalne)", "d": "Muzeum szkła – dobre na deszcz.", "m": "Museo del Vetro, Murano", "tr": "Pieszo", "c": 10, "p": "Karta / Revolut", "w": "Ok. 10 €, zniżka z Rolling Venice [do weryfikacji].", "z": "-", "b": "-"}, {"t": "15:45–17:15", "typ": "📚 Zwiedzanie", "a": "Campo Santi Giovanni e Paolo + Libreria Acqua Alta", "d": "Gotycka bazylika dożów i księgarnia z książkami w gondoli.", "m": "Libreria Acqua Alta, Castello 5176/B", "tr": "Vaporetto 4.1 (15 min) + pieszo 10 min", "c": 0, "p": "—", "w": "Księgarnia za darmo, godziny [do weryfikacji].", "z": "-", "b": "Campo Santa Maria Formosa obok."}, {"t": "17:30–18:45", "typ": "🍕 Jedzenie", "a": "Kolacja: pizza al taglio przy Strada Nova", "d": "Główna ulica Cannaregio – kilka barów z pizzą na kawałki.", "m": "Strada Nova, Cannaregio", "tr": "Pieszo 15 min", "c": 7, "p": "Gotówka", "w": "Wybierzcie lokal, gdzie stoją Włosi, nie turyści.", "z": "2 kawałki pizzy + napój", "b": "Inspiracja: polpette w Ca' d'Oro alla Vedova (Cannaregio 3912)."}, {"t": "19:00", "typ": "🚋 Transport", "a": "Powrót do Mestre", "d": "Spacer Strada Nova → most Scalzi → Piazzale Roma.", "m": "Piazzale Roma → Mestre Centro", "tr": "Pieszo 20 min + T1", "c": 0, "p": "—", "w": "-", "z": "-", "b": "-"}], [{"t": "8:30–9:30", "typ": "⛴️ Vaporetto", "a": "Canal Grande za dnia – linia 1", "d": "Ta sama trasa co 28.12, teraz w świetle dnia.", "m": "Piazzale Roma (przystanek linii 1)", "tr": "T1 + vaporetto 1 do San Marco, ok. 1 h", "c": 0, "p": "—", "w": "Śniadanie wcześniej w pokoju.", "z": "-", "b": "Pieszo przez Rialto."}, {"t": "9:30–11:00", "typ": "⛪ Kościół", "a": "Plac + Bazylika św. Marka + Most Westchnień", "d": "Złote mozaiki bazyliki, potem Most Westchnień z Ponte della Paglia.", "m": "Basilica di San Marco", "tr": "Pieszo", "c": 6, "p": "Karta / Revolut", "w": "Wstęp ok. 6 € [do weryfikacji]. Zakryte ramiona, bez dużych plecaków.", "z": "-", "b": "Acqua alta rano: zamień kolejność dnia (Dorsoduro najpierw)."}, {"t": "11:00–12:30", "typ": "🏛️ Muzeum", "a": "Pałac Dożów (opcjonalne)", "d": "Sale z Tintorettem, więzienia i przejście Mostem Westchnień.", "m": "Palazzo Ducale", "tr": "Pieszo", "c": 30, "p": "Karta / Revolut", "w": "Ok. 30 € [do weryfikacji]. Za darmo: widok z Ponte della Paglia.", "z": "-", "b": "Najlepszy punkt na deszcz."}, {"t": "11:15–12:30", "typ": "🌉 Widok", "a": "Campo Santo Stefano + Most Akademii", "d": "Jeden z najlepszych darmowych widoków na Canal Grande.", "m": "Ponte dell'Accademia", "tr": "Pieszo 15 min", "c": 0, "p": "—", "w": "-", "z": "-", "b": "-"}, {"t": "12:30–13:45", "typ": "🍕 Jedzenie", "a": "Lunch: pizza al taglio w Dorsoduro", "d": "Szybki lunch, potem spacer nad wodą.", "m": "Campo San Barnaba, Dorsoduro (okolica)", "tr": "Pieszo 7 min", "c": 6, "p": "Gotówka", "w": "Lokal wybierzcie na miejscu po cenach w witrynie.", "z": "2 kawałki pizzy + woda", "b": "Inspiracja: crostini w Cantine del Vino già Schiavi (Dorsoduro 992)."}, {"t": "14:00–15:30", "typ": "⛪ Kościół", "a": "Spacer Zattere + Santa Maria della Salute", "d": "Słoneczne nabrzeże i barokowa bazylika z kopułą.", "m": "Basilica di Santa Maria della Salute", "tr": "Pieszo 20 min", "c": 0, "p": "—", "w": "Kościół bezpłatny. Po drodze ewentualnie lody w Gelateria Nico.", "z": "-", "b": "Deszcz: dłużej w Salute."}, {"t": "15:45–16:45", "typ": "🌅 Widok", "a": "Zachód na Punta della Dogana", "d": "Widok na San Marco i San Giorgio Maggiore.", "m": "Punta della Dogana", "tr": "Pieszo 3 min", "c": 0, "p": "—", "w": "Zachód ok. 16:35. Wieje – czapka.", "z": "-", "b": "-"}, {"t": "17:00–19:00", "typ": "🍷 Jedzenie", "a": "⭐ ZASZALEJMY: lepsza kolacja w trattorii", "d": "Jedna porządna kolacja na wyjeździe: spritz na studenckim placu, potem trattoria w okolicy.", "m": "Campo Santa Margherita, Dorsoduro (okolica)", "tr": "Pieszo 20 min", "c": 25, "p": "Gotówka lub karta", "w": "Wybierajcie lokal z menu i cenami przy wejściu, bez naganiaczy. Doliczą coperto. Budżet orientacyjny [do weryfikacji].", "z": "Spritz + jedno danie: risotto, bigoli in salsa albo sarde in saor", "b": "Tańsza opcja: Pizza Al Volo na tym samym placu."}, {"t": "19:00", "typ": "🚋 Transport", "a": "Powrót do Mestre", "d": "Wieczorem spakujcie się na jutro.", "m": "Piazzale Roma → Mestre Centro", "tr": "Pieszo 10 min + T1", "c": 0, "p": "—", "w": "-", "z": "-", "b": "-"}], [{"t": "do 11:30", "typ": "🧳 Hotel", "a": "Wolny poranek i pakowanie", "d": "Wysypiacie się przed długą nocą, walizki zostają w pokoju.", "m": "Via Giovanni Querini 88, Mestre", "tr": "—", "c": 0, "p": "—", "w": "Zróbcie odprawę online na lot.", "z": "-", "b": "-"}, {"t": "11:30–12:30", "typ": "🚋 Transport", "a": "Bilety na noc + tramwaj do Wenecji", "d": "W automacie: bilet 75' na powrót (9,50 €) + bilet lotniskowy (10 €). Do Wenecji jeszcze na pakiecie 72h.", "m": "Automat ACTV, Mestre Centro", "tr": "Tramwaj T1, 20 min", "c": 19.5, "p": "Karta / Revolut", "w": "Kasujecie dopiero w nocy.", "z": "-", "b": "Kasa na Piazzale Roma."}, {"t": "12:30–13:30", "typ": "🕍 Zwiedzanie", "a": "Getto i Cannaregio", "d": "Najstarsze getto w Europie i spokojne nabrzeża.", "m": "Campo del Ghetto Novo", "tr": "Pieszo 15 min", "c": 0, "p": "—", "w": "-", "z": "-", "b": "-"}, {"t": "13:30–14:30", "typ": "🍕 Jedzenie", "a": "Lunch: pizza al taglio w Antico Forno", "d": "Pizza na kawałki tuż przy moście Rialto.", "m": "Antico Forno, Ruga Rialto, San Polo", "tr": "Pieszo 20 min", "c": 6, "p": "Gotówka", "w": "Godziny 31.12 [do weryfikacji].", "z": "2 kawałki pizzy", "b": "Inspiracja: tramezzini w Bar Tiziano (Cannaregio 5747)."}, {"t": "14:30–16:00", "typ": "⛪ Kościół", "a": "San Zaccaria + nabrzeże do Arsenału", "d": "Kościół z ołtarzem Belliniego, potem Riva degli Schiavoni.", "m": "Porta Magna dell'Arsenale", "tr": "Pieszo ok. 35 min", "c": 0, "p": "—", "w": "Sprawdźcie, gdzie są wejścia na fajerwerki.", "z": "-", "b": "-"}, {"t": "16:15–17:30", "typ": "🌅 Widok", "a": "Zachód z Riva dei Sette Martiri + Via Garibaldi", "d": "Ostatni zachód 2026 r. i lokalna ulica Castello.", "m": "Riva dei Sette Martiri", "tr": "Pieszo 5 min", "c": 0, "p": "—", "w": "-", "z": "-", "b": "-"}, {"t": "17:30–19:30", "typ": "🍝 Jedzenie", "a": "Zakupy na północ + kolacja", "d": "Napoje kupcie przed 19:00, potem tania pizza albo makaron przy Via Garibaldi.", "m": "Via Giuseppe Garibaldi, Castello", "tr": "Pieszo", "c": 12, "p": "Gotówka lub karta", "w": "Po 19:00 zakaz sprzedaży szkła i puszek [do weryfikacji].", "z": "Spumante w plastiku + pizza albo makaron (ok. 7–9 €)", "b": "Kanapki z supermarketu."}, {"t": "21:15–0:20", "typ": "🎆 Sylwester", "a": "Fajerwerki nad Basenem św. Marka", "d": "Wejście do sektora ok. 21:15, pokaz o północy. Buon anno! 🥂", "m": "Riva San Biagio", "tr": "Pieszo 5 min", "c": 0, "p": "—", "w": "Z Placu św. Marka nic nie widać! Rok temu sektory zapełniły się ok. 22:00.", "z": "-", "b": "Sektor pełny: dalej na wschód."}, {"t": "0:30–2:00", "typ": "🚌 Transport", "a": "Powrót do Mestre", "d": "Pieszo na Piazzale Roma, dalej autobus nocny.", "m": "Piazzale Roma → Mestre Centro", "tr": "Pieszo ok. 1 h + bus nocny [do weryfikacji]", "c": 0, "p": "—", "w": "Kasujecie bilet 75'.", "z": "-", "b": "Pociąg z Venezia S. Lucia do Mestre."}, {"t": "2:00–3:30", "typ": "🏨 Hotel", "a": "Odpoczynek i wymeldowanie", "d": "Prysznic, bagaże, oddanie kluczy.", "m": "Via Giovanni Querini 88, Mestre", "tr": "—", "c": 0, "p": "—", "w": "-", "z": "-", "b": "-"}, {"t": "3:30–4:45", "typ": "🚌 Transport", "a": "Autobus nocny + Aerobus nr 5 na lotnisko", "d": "Nocny bus na Piazzale Roma, stamtąd pierwszy Aerobus 5 (w dni robocze ok. 4:20).", "m": "Piazzale Roma – przystanek linii 5", "tr": "Bus nocny 20 min + Aerobus 5, 25 min", "c": 0, "p": "—", "w": "Rozkład na święto 1.01 sprawdźcie koniecznie [do weryfikacji].", "z": "-", "b": "Autobus za późno: taksówka zamówiona dzień wcześniej (ok. 35 € za auto)."}, {"t": "4:45–6:00", "typ": "✈️ Lot", "a": "Lotnisko i wylot do Warszawy 🎉", "d": "Nadanie bagażu, kontrola, wylot o 6:00.", "m": "Aeroporto di Venezia Marco Polo", "tr": "—", "c": 0, "p": "—", "w": "Mało czasu – tylko z odprawą online.", "z": "-", "b": "-"}]], "tips": [{"s": "🚌 TRANSPORT", "i": [{"t": "🎫 Ceny biletów ACTV (2026)", "x": "Bilet 75' = 9,50 € (vaporetto + autobusy i tramwaje w gminie Wenecja, bez linii lotniskowych). 24h = 25 €, 48h = 35 €, 72h = 45 €, 7 dni = 65 €. Bilety czasowe liczą się od pierwszego skasowania."}, {"t": "🧑‍🎓 Rolling Venice – opłaca się", "x": "Dla osób 6–29 lat: pakiet Rolling Venice + 72h = 33 € zamiast 45 €. Pokrywa wszystkie przejazdy Mestre ↔ Wenecja, vaporetti i statki na wyspy od 28.12 (14:00) do 31.12 (ok. 14:00). Karta daje też zniżki w muzeach. Osoba 30+: zwykłe 72h za 45 €."}, {"t": "❓ Dlaczego nie pakiet z lotniskiem", "x": "Wersja „3 giorni + Transfer Aeroporto” (40 €) wymaga, żeby przejazd z lotniska był w ciągu 72h – musielibyście skasować bilet już o 11:00 i stracić 3 godziny na końcu. Osobny bilet lotniskowy + pakiet 33 € wychodzi prawie tak samo, a działa dłużej."}, {"t": "✈️ Lotnisko ↔ Mestre", "x": "ACTV linia 15 (lotnisko → Corso del Popolo → dworzec Mestre, ok. 20–25 min) albo ATVO Express do dworca Mestre (ok. 20 min, ok. 10 €). Aerobus 5 jeździ lotnisko ↔ Piazzale Roma od wczesnego rana (w dni robocze pierwszy kurs z Piazzale Roma ok. 4:20)."}, {"t": "🌙 Lot o 6:00 w Nowy Rok", "x": "Linia 15 i ATVO w święto ruszają za późno. Plan: nocny autobus Mestre → Piazzale Roma i pierwszy Aerobus 5. Rozkład na 1.01 sprawdźcie na actv.avmspa.it tuż przed wyjazdem – jeśli nie pasuje, zamówcie taksówkę dzień wcześniej."}, {"t": "🚋 Mestre ↔ Wenecja", "x": "Tramwaj T1 (Mestre Centro → Piazzale Roma) albo autobus 2, ok. 20 min. Pociąg regionalny Mestre ↔ Venezia S. Lucia ok. 10 min (bilet Trenitalia osobno)."}, {"t": "✅ Kasowanie", "x": "Kartę przykładasz do czytnika na pomoście vaporetto PRZED wejściem na łódź oraz w tramwaju i autobusie – przy każdym wejściu, także z biletem 72h. Kontrole są częste."}, {"t": "⛴️ Linie, które się przydadzą", "x": "1 – cały Canal Grande (wolna, widokowa) • 2 – szybsza po Canal Grande • 4.1 / 4.2 – dookoła miasta i na Murano • 12 – z Fondamente Nove przez Murano Faro na Burano."}]}, {"s": "🍕 JEDZENIE I OSZCZĘDZANIE", "i": [{"t": "🪑 Coperto", "x": "W restauracjach doliczają coperto (opłata za nakrycie, zwykle kilka euro od osoby), czasem też serwis. W bacari i barach przy ladzie płacisz tylko za jedzenie."}, {"t": "☕ Kawa przy barze", "x": "„Un caffè al banco” (na stojąco) ok. 1,20–1,50 €. Ta sama kawa przy stoliku, zwłaszcza na Placu św. Marka, kosztuje kilka razy więcej."}, {"t": "🍷 Cicchetti i ombra", "x": "Bacaro = winiarnia z przekąskami. Cicchetti po ok. 1,50–3 €, „un'ombra” = mały kieliszek wina. 4–6 cicchetti to pełna, tania kolacja."}, {"t": "💧 Woda za darmo", "x": "W mieście działa ok. 120 publicznych fontann z wodą pitną (fontanelle). Noście własną butelkę."}, {"t": "🚫 Pułapki turystyczne", "x": "Omijajcie lokale z menu ze zdjęciami i naganiaczami przy San Marco, Rialto i Strada Nova. Wystarczy odejść 2–3 uliczki. Zawsze patrzcie na ceny przed zamówieniem."}, {"t": "🛒 Piknik", "x": "Supermarkety (np. Despar Teatro Italia przy Strada Nova, Coop / Conad w Mestre) – kanapki, owoce, woda. Jedzcie na ławkach, nigdy na ziemi, schodach, mostach czy nabrzeżach."}]}, {"s": "💶 PIENIĄDZE", "i": [{"t": "💵 Gotówka a Revolut", "x": "Bary, bacari i kioski często wolą gotówkę – każdy dzień ma wyliczoną kwotę „do portfela”. Bilety ACTV i wstępy płaćcie Revolutem. W terminalu zawsze wybierajcie płatność w EUR."}, {"t": "🏧 Bankomaty", "x": "Wypłacajcie z bankomatów zwykłych banków (np. Intesa Sanpaolo, UniCredit) i zawsze wybierajcie „bez przeliczenia”. Sprawdźcie limit darmowych wypłat w swoim planie Revolut."}, {"t": "⛔ Czego unikać", "x": "Bankomatów Euronet i kantorów na lotnisku i przy San Marco – wysokie prowizje i słaby kurs. Nie noście całej gotówki w jednym miejscu."}]}, {"s": "📜 ZASADY W WENECJI", "i": [{"t": "🎟️ Opłata za wstęp (Access Fee)", "x": "W 2026 r. obowiązywała tylko w wybranych dniach od kwietnia do lipca, od 27.07.2026 nie obowiązuje. Nocujący w gminie Wenecja (w tym Mestre) są zwolnieni. Na wasz termin nic nie płacicie."}, {"t": "🪑 Siedzenie i jedzenie", "x": "Zakaz jedzenia i picia na siedząco na ziemi, schodach, mostach, nabrzeżach i pomnikach – mandat 100–200 € i wyproszenie z miejsca. Przy Placu św. Marka nie wolno siadać pod arkadami i na stopniach."}, {"t": "🏊 Kąpiel", "x": "Zakaz kąpieli i skakania do kanałów – mandat 350 €."}, {"t": "🚲 Rowery", "x": "Rowery w historycznym centrum zakazane, nawet prowadzone – mandat 100 €."}, {"t": "🐦 Inne", "x": "Nie karmcie gołębi i mew, nie śmiećcie (350 €), nie chodźcie bez koszulki."}, {"t": "⛪ Kościoły", "x": "Zakryte ramiona i kolana, bez dużych plecaków (Bazylika św. Marka ma przechowalnię). Podczas mszy zwiedzanie jest wstrzymane."}]}, {"s": "🎆 BEZPIECZEŃSTWO I SYLWESTER", "i": [{"t": "👜 Kieszonkowcy", "x": "Najczęściej: zatłoczone vaporetti linii 1 i 2, most Rialto, Strada Nova, Ponte della Paglia. Telefon i portfel w wewnętrznej kieszeni, plecak z przodu w tłumie."}, {"t": "🎆 Fajerwerki", "x": "O północy nad Basenem św. Marka (przy Arsenale). Z Placu św. Marka nic nie widać – stańcie przy Riva San Biagio / Riva dei Sette Martiri. Rok temu nabrzeże podzielono na sektory z limitami, te bliżej San Marco zamknięto ok. 22:00."}, {"t": "🚫 Zakazy w noc sylwestrową", "x": "Rok temu od 19:00 31.12 do 6:00 1.01: zakaz sprzedaży napojów na wynos w szkle, puszkach i zakręconych butelkach, zakaz picia ze szkła na ulicy, zakaz własnych petard. Zasady na 2026/27 [do weryfikacji]."}, {"t": "🌙 Nocny powrót", "x": "Ustalcie punkt spotkania, gdyby grupa się rozdzieliła. Po pokazie: pieszo na Piazzale Roma (ok. 1 h) albo dodatkowe vaporetti / pociągi nadzwyczajne z S. Lucia do Mestre."}]}, {"s": "🌧️ POGODA I ACQUA ALTA", "i": [{"t": "🧥 Pogoda w grudniu", "x": "Zimno i wilgotno, często mgła i wiatr od laguny [prognoza – sprawdźcie przed wyjazdem]. Ubiór na cebulkę, czapka, rękawiczki, nieprzemakalna kurtka i buty."}, {"t": "🌊 Acqua alta", "x": "Podwyższona woda zdarza się najczęściej jesienią i zimą. Od ok. 80 cm zalewa się część Placu św. Marka. Przy bardzo wysokich prognozach podnoszone są zapory MOSE."}, {"t": "📲 Gdzie sprawdzać", "x": "Oficjalna aplikacja hi!tide Venice (prognoza na 2 dni) i strona comune.venezia.it/maree. Przy alertach miasto stawia drewniane kładki (passerelle)."}, {"t": "🥾 Kalosze", "x": "Przy wysokiej wodzie uliczni sprzedawcy oferują ochraniacze na buty i tanie kalosze [cena do weryfikacji]. Woda zwykle opada po 2–3 godzinach – czasem wystarczy przeczekać w barze."}]}, {"s": "📱 APLIKACJE I ZWROTY PO WŁOSKU", "i": [{"t": "📲 Aplikacje", "x": "Google Maps (trasy i linie ACTV), hi!tide Venice (acqua alta), aplikacja ACTV/AVM do biletów [nazwa do weryfikacji], Trenitalia, aplikacja przewoźnika na lot powrotny."}, {"t": "👋 Podstawy", "x": "Buongiorno / Buonasera – dzień dobry / dobry wieczór • Grazie – dziękuję • Per favore – proszę • Scusi – przepraszam"}, {"t": "☕ W barze", "x": "Un caffè, per favore – espresso poproszę • Un'ombra di rosso / bianco – kieliszek czerwonego / białego • Uno spritz • Quanto costa? – ile kosztuje? • Il conto, per favore – rachunek poproszę"}, {"t": "🧭 W drodze", "x": "Dov'è la fermata del vaporetto? – gdzie jest przystanek vaporetto? • Per Rialto / Per San Marco – (znaki) w stronę Rialto / San Marco • Un biglietto, per favore – jeden bilet poproszę"}, {"t": "🎉 Sylwester", "x": "Buon anno! – Szczęśliwego Nowego Roku! • Auguri! – najlepszego! • Cin cin! – na zdrowie!"}]}]}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const META=[
+ {id:'d1',tab:'🛬 28.12',date:'2026-12-28',h:'🛬 Poniedziałek 28.12',s:'Przylot, Frari, Rialto i Canal Grande nocą'},
+ {id:'d2',tab:'🏝️ 29.12',date:'2026-12-29',h:'🏝️ Wtorek 29.12',s:'Wyspy: Burano i Murano'},
+ {id:'d3',tab:'⛪ 30.12',date:'2026-12-30',h:'⛪ Środa 30.12',s:'San Marco, Dorsoduro i lepsza kolacja'},
+ {id:'d4',tab:'🎆 31.12',date:'2026-12-31',h:'🎆 Czwartek 31.12',s:'Sylwester nad laguną i nocny powrót'},
+];
+const BUF=10;let lastSig='';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>n.toLocaleString('pl-PL',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €';
+const isOpt=r=>/opcjonalne/i.test(r.a);
+const isFood=r=>/Jedzenie/.test(r.typ);
+const isCash=r=>/^Gotówka/.test(r.p);
+const empty=v=>!v||v==='-'||v==='—';
+let done={};try{done=JSON.parse(localStorage.getItem('wen-done')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('wen-done',JSON.stringify(done))}catch(e){}};
+
+function dest(m){
+  let q=m.split('→').pop().replace(/\[[^\]]*\]/g,'').replace(/\((okolica|przystanek[^)]*)\)/g,'').replace(/–.*najbliższy.*$/,'').trim();
+  if(/^Coop/.test(q))q='supermercato Via Giovanni Querini Mestre';
+  if(q==='VCE')q='Aeroporto di Venezia Marco Polo';
+  if(!/Venezia|Mestre|Burano|Murano|Aeroporto|Castello|Cannaregio|San Polo|Dorsoduro/i.test(q))q+=', Venezia';
+  return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q);
+}
+function span(dayIdx,t){
+  const m=t.match(/(\d{1,2}):(\d{2})(?:–(\d{1,2}):(\d{2}))?/);if(!m)return null;
+  const base=new Date(META[dayIdx].date+'T00:00:00');
+  let s=+m[1]*60+ +m[2],e=m[3]!=null?+m[3]*60+ +m[4]:s+40;
+  if(/^do /.test(t)){e=s;s=7*60}
+  if(dayIdx===3&&+m[1]<7){s+=1440;e+=1440}
+  if(e<s)e+=1440;
+  return [new Date(+base+s*6e4),new Date(+base+e*6e4)];
+}
+const totals=D.days.map(rows=>{
+  const base=rows.filter(r=>!isOpt(r)).reduce((a,r)=>a+r.c,0);
+  const full=rows.reduce((a,r)=>a+r.c,0);
+  const cash=rows.filter(r=>!isOpt(r)&&isCash(r)).reduce((a,r)=>a+r.c,0)+BUF;
+  return {base,full,cash};
+});
+const T=totals.reduce((a,t)=>a+t.base,0);
+document.getElementById('sTot').textContent=eur(T);
+document.getElementById('sGrp').textContent=eur(T*4);
+
+function card(r,di,i){
+  const key=di+'-'+i,now=r._now,alert=/Aerobus/.test(r.a);
+  const cls=['card',isFood(r)?'food':'',isOpt(r)?'opt':'',alert?'alert':'',done[key]?'done':'',now?'now':''].join(' ');
+  const cost=r.c>0?`<span class="chip cost">💶 ${eur(r.c)} / os.</span>`:`<span class="chip free">✅ GRATIS</span>`;
+  const chips=[cost,empty(r.tr)?'':`<span class="chip">🚶 ${esc(r.tr)}</span>`,empty(r.p)?'':`<span class="chip">${isCash(r)?'💵':'💳'} ${esc(r.p)}</span>`].join('');
+  const det=[['💡 Wskazówka',r.w],['🍽️ Co zamówić?',r.z],['☔ Plan B',r.b]].filter(x=>!empty(x[1])).map(([h,x])=>`<details><summary>${h}</summary><div>${esc(x)}</div></details>`).join('');
+  return `<article class="${cls}" id="c${key}">
+<div class="row1"><span class="time">${esc(r.t)}</span><span class="typ">${esc(r.typ)}</span>${now?'<span class="badge n">⏰ TERAZ</span>':''}${alert?'<span class="badge">⚠️ WAŻNE</span>':''}${isOpt(r)?'<span class="badge o">opcjonalne</span>':''}</div>
+<h3>${esc(r.a.replace(/\s*\(opcjonalne\)/i,''))}${empty(r.m)?'':` <span class="addr">(${esc(r.m)})</span>`}</h3>
+${empty(r.d)?'':`<p class="d">${esc(r.d)}</p>`}
+<div class="chips">${chips}</div>
+<div class="acts"><a class="btn go" href="${esc(dest(r.m))}" target="_blank" rel="noopener">📍 Prowadź</a><button class="btn chk" data-k="${key}" aria-pressed="${!!done[key]}">${done[key]?'✅ Zrobione':'☐ Odhacz'}</button></div>
+${det}</article>`;
+}
+function dayView(di){
+  const m=META[di],t=totals[di],now=new Date();
+  D.days[di].forEach(r=>{const s=span(di,r.t);r._now=!!s&&now>=s[0]&&now<s[1]});
+  lastSig=D.days[di].map(r=>r._now?1:0).join('');
+  return `<div class="dayhead"><h2>${m.h}</h2><p>${m.s}</p></div>
+${D.days[di].map((r,i)=>card(r,di,i)).join('')}
+<div class="sum">
+<div><b>${eur(t.base)}</b><span>💶 dzień na osobę</span></div>
+<div><b>${eur(t.cash)}</b><span>💵 gotówka do portfela (z ${BUF} € zapasu)</span></div>
+<div><b>${eur(t.base*4)}</b><span>👥 dla 4 osób</span></div>
+<div><b>${eur(t.full)}</b><span>🏛️ z atrakcjami opcjonalnymi</span></div>
+</div>
+<p class="note">Ceny orientacyjne (grudzień 2026). „[do weryfikacji]” = sprawdźcie przed wyjazdem.</p>`;
+}
+function tipsView(){
+  return `<div class="dayhead"><h2>💡 Tipy</h2><p>Kliknij sekcję, żeby rozwinąć</p></div>`+
+  D.tips.map((s,i)=>`<section class="tipsec"><details${i===0?' open':''}><summary>${esc(s.s)}</summary>${s.i.map(x=>`<div class="tip"><b>${esc(x.t)}</b>${esc(x.x)}</div>`).join('')}</details></section>`).join('');
+}
+const VIEWS=[...META.map(m=>m.id),'tipy'];
+const tabs=document.getElementById('tabs');
+tabs.innerHTML=[...META.map(m=>m.tab),'💡 Tipy'].map((l,i)=>`<button role="tab" data-v="${VIEWS[i]}">${l}</button>`).join('');
+function progress(){
+  const all=D.days.reduce((a,d)=>a+d.length,0);
+  document.getElementById('sDone').textContent=Math.round(Object.values(done).filter(Boolean).length/all*100)+'%';
+}
+function countdown(){
+  const el=document.getElementById('count'),n=new Date(),start=new Date('2026-12-28T08:50:00'),end=new Date('2027-01-01T06:00:00');
+  if(n<start){const d=Math.ceil((start-n)/864e5);el.textContent=`✈️ Wylot za ${d} ${d===1?'dzień':'dni'}`}
+  else if(n<end)el.textContent='🟢 Jesteście w trakcie wyjazdu – aktualny punkt świeci na żółto';
+  else el.textContent='🎉 Szczęśliwego Nowego Roku!';
+}
+function todayView(){
+  const n=new Date();for(let i=3;i>=0;i--){if(n>=new Date(META[i].date+'T05:00:00')&&n<new Date('2027-01-01T08:00:00'))return META[i].id}
+  return 'd1';
+}
+function show(v,scroll){
+  if(!VIEWS.includes(v))v=todayView();
+  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+  const view=document.getElementById('view');
+  view.innerHTML=v==='tipy'?tipsView():dayView(VIEWS.indexOf(v));
+  if(scroll!==false)window.scrollTo({top:0});
+  const nowEl=view.querySelector('.card.now');
+  if(nowEl&&scroll!==false)nowEl.scrollIntoView({block:'center'});
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(location.hash!=='#'+b.dataset.v)location.hash=b.dataset.v;else show(b.dataset.v)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+document.getElementById('view').addEventListener('click',e=>{
+  const b=e.target.closest('.chk');if(!b)return;
+  const k=b.dataset.k;done[k]=!done[k];save();
+  const c=b.closest('.card');c.classList.toggle('done',done[k]);b.textContent=done[k]?'✅ Zrobione':'☐ Odhacz';b.setAttribute('aria-pressed',done[k]);progress();
+});
+addEventListener('claude:export',e=>e.detail.setRows('#view',D.days.flatMap((d,di)=>d.map(r=>({Dzień:META[di].h,Godzina:r.t,Punkt:r.a,Opis:r.d,Adres:r.m,Dojazd:r.tr,'Koszt/os (€)':r.c,Płatność:r.p,Wskazówka:r.w,'Co zamówić':r.z,'Plan B':r.b})))));
+countdown();progress();show(location.hash.slice(1));
+setInterval(()=>{countdown();const v=location.hash.slice(1)||todayView();if(v==='tipy'||!VIEWS.includes(v))return;const di=VIEWS.indexOf(v),n=new Date();
+  const sig=D.days[di].map(r=>{const s=span(di,r.t);return s&&n>=s[0]&&n<s[1]?1:0}).join('');if(sig!==lastSig)show(v,false)},60000);
+}
+</script>
+</body>
+</html>
